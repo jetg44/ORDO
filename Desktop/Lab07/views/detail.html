@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .book-details {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .book-details h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .book-details p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        .book-details strong {
+            color: #555;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Book Details</h1>
+    <div class="book-details">
+        <h2>{%title%}</h2>
+        <p><strong>ISBN:</strong> {%isbn%}</p>
+        <p><strong>Author:</strong> {%author%}</p>
+        <p><strong>Description:</strong></p>
+        <p>{%description%}</p>
+    </div>
+    <a href="/" class="back-link">← Back to Book List</a>
+</body>
+</html> 
