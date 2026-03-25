@@ -1,0 +1,574 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════ */
+/* FlowMind Global Styles                             */
+/* ═══════════════════════════════════════════════════ */
+
+:root {
+  --bg: #000000;
+  --aurora-1: #000b1e;
+  /* Deep Navy */
+  --aurora-2: #090014;
+  /* Dark Purple */
+  --aurora-3: #001212;
+  /* Dark Teal */
+  --accent: #007AFF;
+  --accent-glow: rgba(0, 122, 255, 0.3);
+  --gain: #34c759;
+  --loss: #ff3b30;
+  --voice: #ff3b30;
+  --text-primary: #f5f5f7;
+  --text-secondary: #9ea0a4;
+  --text-muted: #62646c;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(255, 255, 255, 0.2);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(12px);
+  --shadow-sm: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-md: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(at 0% 0%, var(--aurora-1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, var(--aurora-2) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, var(--aurora-3) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, #1a0033 0px, transparent 50%);
+  background-attachment: fixed;
+  background-size: cover;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Liquid Glass Utility ─── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: var(--shadow-md);
+}
+
+/* Hide scrollbars but keep functionality */
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+/* PWA Standalone - safe areas for iPhone notch */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 16px);
+  }
+}
+
+/* ─── Animations ─── */
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes waveBar {
+
+  0%,
+  100% {
+    height: 4px;
+  }
+
+  50% {
+    height: var(--wave-height, 20px);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ─── Card Styles ─── */
+.card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-radius: 24px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 48px 0 rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 390px) {
+  .card {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-status-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.card-list {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 16px;
+  padding: 8px 0;
+  border: 1px solid var(--glass-border);
+}
+
+/* ─── Broker Glass Card ─── */
+.broker-glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.broker-glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  opacity: 0.5;
+}
+
+.broker-glass-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 16px 48px 0 rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 390px) {
+  .broker-glass-card {
+    padding: 16px;
+  }
+}
+
+/* ─── Task Row ─── */
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 16px;
+  transition: background 0.15s ease;
+  cursor: pointer;
+}
+
+.task-row:hover {
+  background: var(--surface-hover);
+}
+
+.asset-allocation-flex {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 100%;
+  flex-shrink: 0;
+  padding-right: 16px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 520px) {
+  .asset-allocation-flex {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.task-checkbox.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.task-row.done {
+  opacity: 0.5;
+}
+
+/* ─── Tab Bar ─── */
+.tab-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 430px;
+  background: rgba(17, 17, 17, 0.65);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  border-radius: 100px;
+  padding: 8px 16px;
+  z-index: 50;
+}
+
+/* ─── Modal Overlay ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.modal-sheet {
+  background: linear-gradient(135deg, rgba(20, 20, 25, 0.85) 0%, rgba(20, 20, 25, 0.75) 100%);
+  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(50px);
+  border-radius: 32px 32px 0 0;
+  padding: 24px 20px calc(var(--safe-bottom) + 20px);
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 -24px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Waveform Bars ─── */
+.wave-bar {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--voice);
+  transition: height 0.1s ease;
+}
+
+/* ─── Portfolio Gradient ─── */
+.portfolio-card {
+  background: linear-gradient(135deg, #1c1c1e 0%, #2c2c2e 100%);
+  border: 0.5px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ─── iOS-style input ─── */
+input,
+textarea {
+  outline: none;
+  -webkit-appearance: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* ─── Selection Color ─── */
+::selection {
+  background: rgba(0, 122, 255, 0.3);
+}
+
+/* ─── Touch Feedback ─── */
+.press-feedback:active {
+  transform: scale(0.97);
+  opacity: 0.8;
+}
+
+/* ─── Number formatting ─── */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ═══════════════════════════════════════════════════ */
+/* NEW TEMPLATE WIDGET STYLES                          */
+/* ═══════════════════════════════════════════════════ */
+
+/* ─── Chart Pills (Portfolio) ─── */
+.chart-pill-bar {
+  width: 6px;
+  border-radius: 4px;
+}
+
+.chart-pill-bar-top {
+  background: #7351F9;
+  /* matching purple */
+  border-radius: 10px;
+}
+
+.chart-pill-bar-bottom {
+  background: #17C964;
+  /* matching green */
+  border-radius: 10px;
+}
+
+/* ─── Horizontal Scroller (Idea Boards) ─── */
+.horizontal-scroll-container {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  padding-bottom: 24px;
+  margin: 0 -20px;
+  padding-left: 20px;
+  padding-right: 20px;
+  scroll-snap-type: x mandatory;
+}
+
+.horizontal-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Template 1: Visual Note ─── */
+.visual-note-card {
+  min-width: 200px;
+  max-width: 220px;
+  scroll-snap-align: center;
+  border-radius: 20px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.visual-note-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.visual-note-badge {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  color: var(--text-primary);
+  align-self: flex-start;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ─── Template 2: Frosted Folder ─── */
+.frosted-folder-card {
+  min-width: 200px;
+  max-width: 220px;
+  scroll-snap-align: center;
+  border-radius: 24px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 240px;
+  overflow: hidden;
+}
+
+.folder-backing-img {
+  position: absolute;
+  width: 80%;
+  height: 140px;
+  top: 10px;
+  left: 10%;
+  border-radius: 16px;
+  object-fit: cover;
+  transform: rotate(-4deg);
+  opacity: 0.8;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.folder-backing-img-2 {
+  position: absolute;
+  width: 80%;
+  height: 140px;
+  top: 20px;
+  left: 15%;
+  border-radius: 16px;
+  object-fit: cover;
+  transform: rotate(6deg);
+  opacity: 0.6;
+}
+
+.folder-glass-front {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px 16px 24px 24px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.folder-floating-icon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Template 3: Action Task List ─── */
+.action-task-card {
+  min-width: 240px;
+  max-width: 260px;
+  scroll-snap-align: center;
+  border-radius: 24px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: linear-gradient(135deg, rgba(255, 59, 48, 0.05), transparent);
+}
+
+.action-check-well {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 20px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.action-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  border: 1.5px solid var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-radio.checked {
+  background: #ff3b30;
+  border-color: #ff3b30;
+  box-shadow: 0 0 10px rgba(255, 59, 48, 0.5);
+}
